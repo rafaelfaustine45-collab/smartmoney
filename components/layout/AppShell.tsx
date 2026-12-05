@@ -65,18 +65,21 @@ export default function AppShell({
   title,
   subtitle,
   activeAdminTab,
+  headerAction,
   children,
 }: {
   profile: ProfileRow
   title: string
   subtitle?: string
   activeAdminTab?: string
+  headerAction?: React.ReactNode
   children: React.ReactNode
 }) {
   const pathname = usePathname()
   const [mobileOpen, setMobileOpen] = useState(false)
 
   const roleBadge = ROLE_LABELS[profile.role]
+  const userInitial = profile.full_name.trim().charAt(0).toUpperCase() || 'U'
 
   function renderItem(item: NavItem, accent: 'emerald' | 'indigo' = 'emerald') {
     const isAdminRoute = item.href.startsWith('/admin')
@@ -86,18 +89,18 @@ export default function AppShell({
     const Icon = item.icon
     const activeCls =
       accent === 'indigo'
-        ? 'bg-indigo-600 text-white shadow-xs shadow-indigo-600/20'
-        : 'bg-emerald-600 text-white shadow-xs shadow-emerald-600/20'
+        ? 'bg-indigo-600 text-white shadow-sm shadow-indigo-600/20'
+        : 'bg-emerald-600 text-white shadow-sm shadow-emerald-600/20'
 
     return (
       <Link
         key={item.href}
         href={item.href}
         onClick={() => setMobileOpen(false)}
-        className={`flex items-center gap-3 rounded-xl px-3.5 py-2 text-sm font-medium transition-colors ${
+        className={`flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition-all ${
           isActive
             ? activeCls
-            : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
+            : 'text-slate-600 hover:bg-slate-100/80 hover:text-slate-900'
         }`}
       >
         <Icon className="w-4 h-4 shrink-0" />
@@ -132,10 +135,10 @@ export default function AppShell({
     )
 
   return (
-    <div className="min-h-screen bg-slate-50 flex flex-col lg:flex-row">
+    <div className="min-h-screen bg-background flex flex-col lg:flex-row">
       {/* Desktop Sidebar */}
-      <aside className="no-print hidden lg:flex lg:w-64 lg:flex-col lg:fixed lg:inset-y-0 bg-white border-r border-slate-200/80 px-4 py-6">
-        <div className="flex items-center gap-3 px-2 mb-6">
+      <aside className="no-print hidden lg:flex lg:w-64 lg:flex-col lg:fixed lg:inset-y-0 bg-white border-r border-slate-200/80 px-4 py-5">
+        <div className="flex items-center gap-3 px-2 pb-5 mb-4 border-b border-slate-100">
           <Image
             src={smartMoneyLogo}
             alt="Logo SmartMoney"
@@ -148,29 +151,34 @@ export default function AppShell({
             <p className="text-base font-bold text-slate-900 tracking-tight leading-none truncate">
               SmartMoney
             </p>
-            <p className="text-[11px] text-slate-500 mt-1">Supabase Cloud</p>
+            <p className="text-[11px] text-slate-500 mt-1 truncate">Keuangan Pribadi &amp; Keluarga</p>
           </div>
         </div>
 
         <div className="flex-1 overflow-y-auto pr-1">{navLinks}</div>
 
-        <div className="pt-4 border-t border-slate-200/80 space-y-3">
-          <div className="rounded-xl bg-slate-50 border border-slate-200/70 p-3">
-            <div className="flex items-center justify-between gap-2 mb-1">
-              <p className="text-xs font-semibold text-slate-900 truncate">{profile.full_name}</p>
-              <span
-                className={`inline-flex items-center rounded-full border px-2 py-0.5 text-[10px] font-semibold shrink-0 ${roleBadge.badgeClass}`}
-              >
-                {roleBadge.text}
-              </span>
+        <div className="pt-4 mt-3 border-t border-slate-200/80 space-y-2.5">
+          <div className="rounded-xl bg-slate-50/90 border border-slate-200/70 p-3 flex items-center gap-2.5">
+            <div className="w-9 h-9 rounded-full bg-emerald-100 text-emerald-700 font-bold text-xs flex items-center justify-center shrink-0">
+              {userInitial}
             </div>
-            <p className="text-[11px] text-slate-500 truncate">{profile.email}</p>
+            <div className="min-w-0 flex-1">
+              <div className="flex items-center justify-between gap-1.5 mb-0.5">
+                <p className="text-xs font-semibold text-slate-900 truncate">{profile.full_name}</p>
+                <span
+                  className={`inline-flex items-center rounded-full border px-2 py-0.5 text-[10px] font-semibold shrink-0 ${roleBadge.badgeClass}`}
+                >
+                  {roleBadge.text}
+                </span>
+              </div>
+              <p className="text-[11px] text-slate-500 truncate">{profile.email}</p>
+            </div>
           </div>
 
           <form action="/auth/signout" method="post">
             <button
               type="submit"
-              className="w-full flex items-center justify-center gap-2 rounded-xl border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100 transition-colors cursor-pointer"
+              className="w-full flex items-center justify-center gap-2 rounded-xl border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-600 hover:border-rose-200 hover:bg-rose-50 hover:text-rose-700 transition-colors cursor-pointer"
             >
               <LogOut className="w-3.5 h-3.5" />
               <span>Keluar</span>
@@ -180,7 +188,7 @@ export default function AppShell({
       </aside>
 
       {/* Mobile Topbar */}
-      <header className="no-print lg:hidden sticky top-0 z-30 bg-white border-b border-slate-200 px-4 py-3 flex items-center justify-between">
+      <header className="no-print lg:hidden sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200/80 px-4 py-3 flex items-center justify-between">
         <div className="flex items-center gap-2.5 min-w-0">
           <Image
             src={smartMoneyLogo}
@@ -233,13 +241,14 @@ export default function AppShell({
       )}
 
       {/* Main Content */}
-      <main className="flex-1 lg:pl-64">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-            <div>
+      <main className="flex-1 lg:pl-64 min-w-0">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+          <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 pb-5 border-b border-slate-200/80">
+            <div className="min-w-0">
               <h1 className="text-2xl font-bold text-slate-900 tracking-tight">{title}</h1>
-              {subtitle && <p className="text-sm text-slate-500 mt-0.5">{subtitle}</p>}
+              {subtitle && <p className="text-sm text-slate-500 mt-1">{subtitle}</p>}
             </div>
+            {headerAction && <div className="no-print shrink-0">{headerAction}</div>}
           </div>
           {children}
         </div>

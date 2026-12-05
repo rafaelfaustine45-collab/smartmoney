@@ -159,8 +159,8 @@ export default function ReportDashboard({
       </div>
 
       {/* Controls */}
-      <div className="no-print flex flex-wrap items-center justify-between gap-3 bg-white rounded-2xl border border-slate-200 p-4 shadow-xs">
-        <div className="inline-flex rounded-xl bg-slate-100 p-1">
+      <div className="no-print flex flex-wrap items-center justify-between gap-3 bg-white rounded-2xl border border-slate-200/80 p-4 shadow-xs">
+        <div className="inline-flex flex-wrap rounded-xl bg-slate-100 p-1">
           {(
             [
               ['daily', 'Harian (14 Hari)'],
@@ -206,22 +206,22 @@ export default function ReportDashboard({
 
       {/* Summary KPIs */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div className="bg-white print-surface rounded-2xl border border-slate-200 p-5">
-          <p className="text-xs font-semibold text-slate-500 uppercase">Total Pemasukan</p>
-          <p className="text-2xl font-bold text-emerald-600 tabular-nums mt-1">
+        <div className="bg-white print-surface rounded-2xl border border-slate-200/80 shadow-xs p-5">
+          <p className="text-[11px] font-bold tracking-wider text-slate-500 uppercase">Total Pemasukan</p>
+          <p className="text-2xl font-bold text-emerald-600 tabular-nums mt-2">
             {formatRupiah(summary.totalIncome)}
           </p>
         </div>
-        <div className="bg-white print-surface rounded-2xl border border-slate-200 p-5">
-          <p className="text-xs font-semibold text-slate-500 uppercase">Total Pengeluaran</p>
-          <p className="text-2xl font-bold text-rose-600 tabular-nums mt-1">
+        <div className="bg-white print-surface rounded-2xl border border-slate-200/80 shadow-xs p-5">
+          <p className="text-[11px] font-bold tracking-wider text-slate-500 uppercase">Total Pengeluaran</p>
+          <p className="text-2xl font-bold text-rose-600 tabular-nums mt-2">
             {formatRupiah(summary.totalExpense)}
           </p>
         </div>
-        <div className="bg-white print-surface rounded-2xl border border-slate-200 p-5">
-          <p className="text-xs font-semibold text-slate-500 uppercase">Saldo Bersih</p>
+        <div className="bg-white print-surface rounded-2xl border border-slate-200/80 shadow-xs p-5">
+          <p className="text-[11px] font-bold tracking-wider text-slate-500 uppercase">Saldo Bersih</p>
           <p
-            className={`text-2xl font-bold tabular-nums mt-1 ${
+            className={`text-2xl font-bold tabular-nums mt-2 ${
               summary.balance >= 0 ? 'text-slate-900' : 'text-rose-600'
             }`}
           >
@@ -231,18 +231,20 @@ export default function ReportDashboard({
       </div>
 
       {/* Charts */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div className="lg:col-span-7 bg-white print-surface rounded-2xl border border-slate-200 p-6">
-          <h2 className="text-base font-bold text-slate-900 mb-1">
-            Arus Kas &mdash; {periodTitle}
-          </h2>
-          <p className="text-xs text-slate-500 mb-4">
-            Perbandingan pemasukan dan pengeluaran tiap rentang waktu
-          </p>
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        <div className="lg:col-span-7 bg-white print-surface rounded-2xl border border-slate-200/80 shadow-xs p-6 flex flex-col justify-between">
+          <div>
+            <h2 className="text-base font-bold text-slate-900 mb-1">
+              Arus Kas &mdash; {periodTitle}
+            </h2>
+            <p className="text-xs text-slate-500 mb-4">
+              Perbandingan pemasukan dan pengeluaran tiap rentang waktu
+            </p>
+          </div>
           <CashflowChart data={series} />
         </div>
 
-        <div className="lg:col-span-5 bg-white print-surface rounded-2xl border border-slate-200 p-6">
+        <div className="lg:col-span-5 bg-white print-surface rounded-2xl border border-slate-200/80 shadow-xs p-6 flex flex-col">
           <h2 className="text-base font-bold text-slate-900 mb-1">Pengeluaran per Kategori</h2>
           <p className="text-xs text-slate-500 mb-4">Distribusi seluruh pengeluaran aktif</p>
           <CategoryBreakdownCard items={breakdown} />
@@ -250,7 +252,7 @@ export default function ReportDashboard({
       </div>
 
       {/* Period Breakdown Table */}
-      <div className="bg-white print-surface rounded-2xl border border-slate-200 overflow-hidden">
+      <div className="bg-white print-surface rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
         <div className="px-6 py-4 border-b border-slate-100">
           <h3 className="text-base font-bold text-slate-900">Tabel Ringkasan {periodTitle}</h3>
         </div>

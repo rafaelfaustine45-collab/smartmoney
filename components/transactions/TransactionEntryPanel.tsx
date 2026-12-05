@@ -148,10 +148,10 @@ export default function TransactionEntryPanel({
   }
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+    <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
       {/* Form card */}
-      <div className="lg:col-span-5">
-        <div className="bg-white rounded-2xl border border-slate-200 shadow-xs p-6 space-y-5">
+      <div className="lg:col-span-5 lg:sticky lg:top-6">
+        <div className="bg-white rounded-2xl border border-slate-200/80 shadow-xs p-6 space-y-5">
           <div className="flex items-center gap-3">
             <div
               className={`w-10 h-10 rounded-xl flex items-center justify-center ${
@@ -294,7 +294,7 @@ export default function TransactionEntryPanel({
 
       {/* Recent list */}
       <div className="lg:col-span-7">
-        <div className="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+        <div className="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
           <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between gap-4">
             <div>
               <h3 className="text-base font-bold text-slate-900">Daftar {label}</h3>

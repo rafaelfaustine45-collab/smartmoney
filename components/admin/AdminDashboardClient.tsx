@@ -530,7 +530,7 @@ export default function AdminDashboardClient({
       )}
 
       {/* Navigation Tabs */}
-      <div className="flex flex-wrap gap-1.5 bg-white rounded-2xl border border-slate-200 p-1.5 shadow-xs">
+      <div className="inline-flex flex-wrap gap-1.5 bg-white rounded-2xl border border-slate-200/80 p-1.5 shadow-xs max-w-full">
         {TABS.map((t) => {
           const Icon = t.icon
           const active = activeTab === t.key
@@ -556,54 +556,70 @@ export default function AdminDashboardClient({
       {activeTab === 'overview' && (
         <div className="space-y-6">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <div className="bg-white rounded-2xl border border-slate-200 p-5">
-              <div className="flex items-center justify-between text-slate-500">
-                <span className="text-xs font-semibold uppercase">Total Akun</span>
-                <Users className="w-4 h-4 text-indigo-600" />
+            <div className="bg-white rounded-2xl border border-slate-200/80 shadow-xs p-5 flex flex-col justify-between">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                  Total Akun
+                </span>
+                <div className="w-8 h-8 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0">
+                  <Users className="w-4 h-4" />
+                </div>
               </div>
-              <p className="text-2xl font-bold text-slate-900 mt-2 tabular-nums">{totalAccounts}</p>
-              <p className="text-xs text-slate-500 mt-1">
+              <p className="text-2xl font-bold text-slate-900 mt-3 tabular-nums">{totalAccounts}</p>
+              <p className="text-xs text-slate-500 mt-1.5">
                 {activeAccounts} aktif &bull; {totalAccounts - activeAccounts} nonaktif/arsip
               </p>
             </div>
 
-            <div className="bg-white rounded-2xl border border-slate-200 p-5">
-              <div className="flex items-center justify-between text-slate-500">
-                <span className="text-xs font-semibold uppercase">Akun Aktif</span>
-                <ShieldCheck className="w-4 h-4 text-emerald-600" />
+            <div className="bg-white rounded-2xl border border-slate-200/80 shadow-xs p-5 flex flex-col justify-between">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                  Akun Aktif
+                </span>
+                <div className="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+                  <ShieldCheck className="w-4 h-4" />
+                </div>
               </div>
-              <p className="text-2xl font-bold text-emerald-600 mt-2 tabular-nums">
+              <p className="text-2xl font-bold text-emerald-600 mt-3 tabular-nums">
                 {activeAccounts}
               </p>
-              <p className="text-xs text-slate-500 mt-1">Siap menggunakan aplikasi</p>
+              <p className="text-xs text-slate-500 mt-1.5">Siap menggunakan aplikasi</p>
             </div>
 
-            <div className="bg-white rounded-2xl border border-slate-200 p-5">
-              <div className="flex items-center justify-between text-slate-500">
-                <span className="text-xs font-semibold uppercase">Total Transaksi Web</span>
-                <ReceiptText className="w-4 h-4 text-sky-600" />
+            <div className="bg-white rounded-2xl border border-slate-200/80 shadow-xs p-5 flex flex-col justify-between">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                  Total Transaksi Web
+                </span>
+                <div className="w-8 h-8 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center shrink-0">
+                  <ReceiptText className="w-4 h-4" />
+                </div>
               </div>
-              <p className="text-2xl font-bold text-slate-900 mt-2 tabular-nums">
+              <p className="text-2xl font-bold text-slate-900 mt-3 tabular-nums">
                 {totalTransactions}
               </p>
-              <p className="text-xs text-slate-500 mt-1">Agregat seluruh akun (tanpa nominal)</p>
+              <p className="text-xs text-slate-500 mt-1.5">Agregat seluruh akun (tanpa nominal)</p>
             </div>
 
-            <div className="bg-white rounded-2xl border border-slate-200 p-5">
-              <div className="flex items-center justify-between text-slate-500">
-                <span className="text-xs font-semibold uppercase">Kategori &amp; Tips</span>
-                <Tags className="w-4 h-4 text-emerald-600" />
+            <div className="bg-white rounded-2xl border border-slate-200/80 shadow-xs p-5 flex flex-col justify-between">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                  Kategori &amp; Tips
+                </span>
+                <div className="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+                  <Tags className="w-4 h-4" />
+                </div>
               </div>
-              <p className="text-2xl font-bold text-slate-900 mt-2 tabular-nums">
+              <p className="text-2xl font-bold text-slate-900 mt-3 tabular-nums">
                 {categories.filter((c) => !c.is_archived).length} /{' '}
                 {tips.filter((t) => t.is_active).length}
               </p>
-              <p className="text-xs text-slate-500 mt-1">Kategori aktif &bull; Tips hemat aktif</p>
+              <p className="text-xs text-slate-500 mt-1.5">Kategori aktif &bull; Tips hemat aktif</p>
             </div>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-            <div className="lg:col-span-8 bg-white rounded-2xl border border-slate-200 p-6">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+            <div className="lg:col-span-8 bg-white rounded-2xl border border-slate-200/80 shadow-xs p-6 flex flex-col justify-between">
               <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
                 <div>
                   <h2 className="text-base font-bold text-slate-900">
@@ -687,7 +703,7 @@ export default function AdminDashboardClient({
             </div>
 
             <div className="lg:col-span-4 space-y-6">
-              <div className="bg-white rounded-2xl border border-slate-200 p-6 space-y-4">
+              <div className="bg-white rounded-2xl border border-slate-200/80 shadow-xs p-6 space-y-4">
                 <h2 className="text-base font-bold text-slate-900">Distribusi Peran Akun</h2>
                 {[
                   { label: 'Pengguna', count: roleCounts.user, color: 'bg-emerald-500' },
@@ -714,7 +730,7 @@ export default function AdminDashboardClient({
                 })}
               </div>
 
-              <div className="bg-white rounded-2xl border border-slate-200 p-6 space-y-3">
+              <div className="bg-white rounded-2xl border border-slate-200/80 shadow-xs p-6 space-y-3">
                 <div className="flex items-center justify-between">
                   <h3 className="text-sm font-bold text-slate-900">Aktivitas Admin Terbaru</h3>
                   <Link
@@ -764,7 +780,7 @@ export default function AdminDashboardClient({
             </div>
           )}
 
-          <div className="bg-white rounded-2xl border border-slate-200 p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div className="bg-white rounded-2xl border border-slate-200/80 shadow-xs p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 flex-1">
               <div className="relative">
                 <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
@@ -773,14 +789,14 @@ export default function AdminDashboardClient({
                   value={userSearch}
                   onChange={(e) => setUserSearch(e.target.value)}
                   placeholder="Cari nama atau email..."
-                  className="w-full rounded-xl border border-slate-200 bg-slate-50/70 pl-10 pr-3.5 py-2 text-sm text-slate-900 focus:bg-white focus:border-indigo-500 focus:outline-none"
+                  className="w-full rounded-xl border border-slate-200 bg-slate-50/70 pl-10 pr-3.5 py-2.5 text-sm text-slate-900 focus:bg-white focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
                 />
               </div>
 
               <select
                 value={roleFilter}
                 onChange={(e) => setRoleFilter(e.target.value as 'all' | UserRole)}
-                className="rounded-xl border border-slate-200 bg-slate-50/70 px-3 py-2 text-sm text-slate-900"
+                className="rounded-xl border border-slate-200 bg-slate-50/70 px-3 py-2.5 text-sm text-slate-900 focus:bg-white focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
               >
                 <option value="all">Semua Peran</option>
                 <option value="user">Pengguna</option>
@@ -795,7 +811,7 @@ export default function AdminDashboardClient({
                     e.target.value as 'not_archived' | 'all' | 'active' | 'inactive' | 'archived'
                   )
                 }
-                className="rounded-xl border border-slate-200 bg-slate-50/70 px-3 py-2 text-sm text-slate-900"
+                className="rounded-xl border border-slate-200 bg-slate-50/70 px-3 py-2.5 text-sm text-slate-900 focus:bg-white focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
               >
                 <option value="not_archived">Aktif &amp; Nonaktif</option>
                 <option value="active">Aktif Saja</option>
@@ -811,14 +827,14 @@ export default function AdminDashboardClient({
                 setCreateErr(null)
                 setCreateOpen(true)
               }}
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700 transition-colors shrink-0 cursor-pointer"
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-xs hover:bg-indigo-700 transition-colors shrink-0 cursor-pointer"
             >
               <UserPlus className="w-4 h-4" />
               <span>Tambah Anggota</span>
             </button>
           </div>
 
-          <div className="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+          <div className="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
             <div className="px-6 py-4 border-b border-slate-100">
               <h2 className="text-base font-bold text-slate-900">
                 Manajemen Anggota ({filteredAccounts.length})
@@ -852,10 +868,17 @@ export default function AdminDashboardClient({
                       const busy = busyUserId === acc.id
 
                       return (
-                        <tr key={acc.id} className="hover:bg-slate-50/70">
+                        <tr key={acc.id} className="hover:bg-slate-50/80 transition-colors">
                           <td className="py-3.5 px-6">
-                            <p className="font-semibold text-slate-900">{acc.full_name}</p>
-                            <p className="text-xs text-slate-500">{acc.email}</p>
+                            <div className="flex items-center gap-3">
+                              <div className="w-8 h-8 rounded-full bg-slate-100 text-slate-700 font-bold text-xs flex items-center justify-center shrink-0">
+                                {acc.full_name.trim().charAt(0).toUpperCase() || 'U'}
+                              </div>
+                              <div className="min-w-0">
+                                <p className="font-semibold text-slate-900 truncate">{acc.full_name}</p>
+                                <p className="text-xs text-slate-500 truncate">{acc.email}</p>
+                              </div>
+                            </div>
                           </td>
                           <td className="py-3.5 px-4">
                             {isSelf ? (
@@ -979,9 +1002,9 @@ export default function AdminDashboardClient({
       {/* TAB 3: CONTENT (CATEGORIES & SAVING TIPS) */}
       {activeTab === 'content' && (
         <div className="space-y-6">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-            <div className="lg:col-span-5">
-              <div className="bg-white rounded-2xl border border-slate-200 shadow-xs p-6 space-y-4">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <div className="lg:col-span-5 lg:sticky lg:top-6">
+              <div className="bg-white rounded-2xl border border-slate-200/80 shadow-xs p-6 space-y-4">
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
                     <Tags className="w-5 h-5" />
@@ -1053,7 +1076,7 @@ export default function AdminDashboardClient({
             </div>
 
             <div className="lg:col-span-7">
-              <div className="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+              <div className="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
                 <div className="px-6 py-4 border-b border-slate-100">
                   <h3 className="text-base font-bold text-slate-900">
                     Daftar Kategori ({categories.length})
@@ -1109,9 +1132,9 @@ export default function AdminDashboardClient({
             </div>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-            <div className="lg:col-span-5">
-              <div className="bg-white rounded-2xl border border-slate-200 shadow-xs p-6 space-y-4">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <div className="lg:col-span-5 lg:sticky lg:top-6">
+              <div className="bg-white rounded-2xl border border-slate-200/80 shadow-xs p-6 space-y-4">
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center">
                     <Sparkles className="w-5 h-5" />
@@ -1199,7 +1222,7 @@ export default function AdminDashboardClient({
             </div>
 
             <div className="lg:col-span-7">
-              <div className="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+              <div className="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
                 <div className="px-6 py-4 border-b border-slate-100">
                   <h3 className="text-base font-bold text-slate-900">
                     Daftar Tips Hemat Global ({tips.length})
@@ -1248,7 +1271,7 @@ export default function AdminDashboardClient({
 
       {/* TAB 4: AUDIT LOGS */}
       {activeTab === 'audit' && (
-        <div className="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+        <div className="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
           <div className="px-6 py-4 border-b border-slate-100">
             <h2 className="text-base font-bold text-slate-900">
               Log Aktivitas Manajemen Web ({auditLogs.length})
@@ -1266,7 +1289,7 @@ export default function AdminDashboardClient({
               {auditLogs.map((log) => (
                 <div
                   key={log.id}
-                  className="px-6 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-sm"
+                  className="px-6 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-sm hover:bg-slate-50/70 transition-colors"
                 >
                   <div>
                     <p className="font-semibold text-slate-900">

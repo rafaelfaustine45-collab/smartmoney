@@ -61,7 +61,7 @@ export default function ParentDashboardClient({
   return (
     <div className="space-y-6">
       {/* Banner & Child Switcher */}
-      <div className="no-print bg-white rounded-2xl border border-slate-200 shadow-xs p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="no-print bg-white rounded-2xl border border-slate-200/80 shadow-xs p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center shrink-0">
             <Eye className="w-5 h-5" />
@@ -91,7 +91,7 @@ export default function ParentDashboardClient({
             </select>
           )}
 
-          <div className="inline-flex rounded-xl bg-slate-100 p-1">
+          <div className="inline-flex flex-wrap rounded-xl bg-slate-100 p-1">
             {(
               [
                 ['laporan', 'Laporan & Grafik'],
@@ -134,8 +134,8 @@ export default function ParentDashboardClient({
       )}
 
       {tab === 'anggaran' && (
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <div className="bg-white rounded-2xl border border-slate-200 p-6 space-y-4">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+          <div className="bg-white rounded-2xl border border-slate-200/80 shadow-xs p-6 space-y-4">
             <div className="flex items-center gap-2.5">
               <Target className="w-5 h-5 text-amber-600" />
               <h3 className="text-base font-bold text-slate-900">Anggaran Anak</h3>
@@ -173,7 +173,7 @@ export default function ParentDashboardClient({
             )}
           </div>
 
-          <div className="bg-white rounded-2xl border border-slate-200 p-6 space-y-4">
+          <div className="bg-white rounded-2xl border border-slate-200/80 shadow-xs p-6 space-y-4">
             <div className="flex items-center gap-2.5">
               <PiggyBank className="w-5 h-5 text-sky-600" />
               <h3 className="text-base font-bold text-slate-900">Target Tabungan Anak</h3>

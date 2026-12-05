@@ -198,8 +198,8 @@ export default function LoginForm() {
   }
 
   return (
-    <div className="w-full max-w-md bg-white rounded-3xl border border-slate-200 shadow-lg shadow-slate-200/50 p-7 sm:p-8">
-      <div className="flex items-center gap-3 mb-6">
+    <div className="w-full max-w-md bg-white rounded-3xl border border-slate-200/80 shadow-xl shadow-slate-200/60 p-7 sm:p-8">
+      <div className="flex items-center gap-3.5 mb-6">
         <Image
           src={smartMoneyLogo}
           alt="Logo SmartMoney"
@@ -210,7 +210,7 @@ export default function LoginForm() {
         />
         <div>
           <h1 className="text-xl font-bold text-slate-900 tracking-tight">SmartMoney</h1>
-          <p className="text-xs text-slate-500">Cloud Finance &bull; Supabase Auth &amp; Postgres</p>
+          <p className="text-xs text-slate-500">Pengelola Keuangan Pribadi &amp; Keluarga</p>
         </div>
       </div>
 

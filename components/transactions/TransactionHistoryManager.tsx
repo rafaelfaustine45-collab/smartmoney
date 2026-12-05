@@ -122,28 +122,46 @@ export default function TransactionHistoryManager({
   return (
     <div className="space-y-5">
       {/* Filters */}
-      <div className="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 space-y-4">
-        <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-400">
-          <Filter className="w-3.5 h-3.5" />
-          <span>Cari &amp; Filter Transaksi</span>
+      <div className="bg-white rounded-2xl border border-slate-200/80 shadow-xs p-5 space-y-4">
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-400">
+            <Filter className="w-3.5 h-3.5" />
+            <span>Cari &amp; Filter Transaksi</span>
+          </div>
+          {(search || typeFilter !== 'all' || categoryFilter !== 'all' || dateFrom || dateTo) && (
+            <button
+              type="button"
+              onClick={() => {
+                setSearch('')
+                setTypeFilter('all')
+                setCategoryFilter('all')
+                setDateFrom('')
+                setDateTo('')
+              }}
+              className="text-xs font-semibold text-emerald-600 hover:text-emerald-700 cursor-pointer"
+            >
+              Reset Filter
+            </button>
+          )}
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
-          <div className="relative lg:col-span-2">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3">
+          <div className="relative sm:col-span-2 lg:col-span-4">
             <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Cari keterangan, kategori, nominal..."
-              className="w-full rounded-xl border border-slate-200 bg-slate-50/70 pl-10 pr-3.5 py-2 text-sm text-slate-900 focus:bg-white focus:border-emerald-500 focus:outline-none"
+              className="w-full rounded-xl border border-slate-200 bg-slate-50/70 pl-10 pr-3.5 py-2.5 text-sm text-slate-900 focus:bg-white focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
             />
           </div>
 
           <select
+            aria-label="Filter jenis transaksi"
             value={typeFilter}
             onChange={(e) => setTypeFilter(e.target.value as 'all' | TransactionType)}
-            className="rounded-xl border border-slate-200 bg-slate-50/70 px-3 py-2 text-sm text-slate-900 focus:bg-white focus:border-emerald-500 focus:outline-none"
+            className="lg:col-span-2 rounded-xl border border-slate-200 bg-slate-50/70 px-3 py-2.5 text-sm text-slate-900 focus:bg-white focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
           >
             <option value="all">Semua Jenis</option>
             <option value="income">Pemasukan</option>
@@ -151,9 +169,10 @@ export default function TransactionHistoryManager({
           </select>
 
           <select
+            aria-label="Filter kategori"
             value={categoryFilter}
             onChange={(e) => setCategoryFilter(e.target.value)}
-            className="rounded-xl border border-slate-200 bg-slate-50/70 px-3 py-2 text-sm text-slate-900 focus:bg-white focus:border-emerald-500 focus:outline-none"
+            className="lg:col-span-2 rounded-xl border border-slate-200 bg-slate-50/70 px-3 py-2.5 text-sm text-slate-900 focus:bg-white focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
           >
             <option value="all">Semua Kategori</option>
             {allCategoryNames.map((name) => (
@@ -163,27 +182,25 @@ export default function TransactionHistoryManager({
             ))}
           </select>
 
-          <div className="grid grid-cols-2 gap-2">
-            <input
-              type="date"
-              aria-label="Dari tanggal"
-              value={dateFrom}
-              onChange={(e) => setDateFrom(e.target.value)}
-              className="rounded-xl border border-slate-200 bg-slate-50/70 px-2.5 py-2 text-xs text-slate-900 focus:bg-white focus:border-emerald-500 focus:outline-none"
-            />
-            <input
-              type="date"
-              aria-label="Sampai tanggal"
-              value={dateTo}
-              onChange={(e) => setDateTo(e.target.value)}
-              className="rounded-xl border border-slate-200 bg-slate-50/70 px-2.5 py-2 text-xs text-slate-900 focus:bg-white focus:border-emerald-500 focus:outline-none"
-            />
-          </div>
+          <input
+            type="date"
+            aria-label="Dari tanggal"
+            value={dateFrom}
+            onChange={(e) => setDateFrom(e.target.value)}
+            className="lg:col-span-2 rounded-xl border border-slate-200 bg-slate-50/70 px-3 py-2.5 text-xs sm:text-sm text-slate-900 focus:bg-white focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
+          />
+          <input
+            type="date"
+            aria-label="Sampai tanggal"
+            value={dateTo}
+            onChange={(e) => setDateTo(e.target.value)}
+            className="lg:col-span-2 rounded-xl border border-slate-200 bg-slate-50/70 px-3 py-2.5 text-xs sm:text-sm text-slate-900 focus:bg-white focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
+          />
         </div>
       </div>
 
       {/* Table */}
-      <div className="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+      <div className="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
         <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
           <h2 className="text-base font-bold text-slate-900">
             Riwayat Transaksi ({filtered.length})
