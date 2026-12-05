@@ -292,7 +292,7 @@ export default function LoginForm() {
                 />
               </svg>
             )}
-            <span>Lanjutkan dengan Google (Cloud)</span>
+            <span>Lanjutkan dengan Google</span>
           </button>
 
           <div className="relative my-5">
@@ -425,10 +425,6 @@ export default function LoginForm() {
                 </span>
               </button>
             </div>
-            <p className="mt-2 text-[11px] text-slate-500">
-              Catatan: Akun pertama yang mendaftar di SmartMoney otomatis menjadi{' '}
-              <strong className="text-slate-700">Admin</strong> sistem.
-            </p>
           </div>
         )}
 
